@@ -21,6 +21,11 @@ jobs:
         run: |
           sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' app/build.gradle.kts || true
           grep -n signingConfig app/build.gradle.kts || true
+      - name: Raise Gradle memory
+        run: |
+          cat gradle.properties
+          sed -i 's/org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=512m/' gradle.properties || echo 'org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=512m' >> gradle.properties
+          cat gradle.properties
       - name: Build debug APK
         run: |
           chmod +x gradlew
