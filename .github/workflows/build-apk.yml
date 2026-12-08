@@ -15,8 +15,8 @@ jobs:
           distribution: 'temurin'
       - name: Unzip project if present
         run: |
-          if [ -f safekids-guard-for-github.zip ]; then unzip -o -q safekids-guard-for-github.zip -d project-src; cp -r project-src/* . 2>/dev/null || true; ls -la; fi
-          ls -la app/build.gradle.kts || true
+          if [ -f safekids-guard-for-github.zip ]; then unzip -o -q safekids-guard-for-github.zip; fi
+          ls -la .env.example app/build.gradle.kts
       - name: Fix debug signing for CI
         run: |
           sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' app/build.gradle.kts || true
