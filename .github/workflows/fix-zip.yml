@@ -1,0 +1,23 @@
+name: Fix ZIP filename
+on:
+  workflow_dispatch:
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore original ZIP and rename it
+        run: |
+          git config user.name "azadreddy06-ai"
+          git config user.email "azadreddy06-ai@users.noreply.github.com"
+          git rm -q safekids-guard.zip
+          git checkout d38bfa5 -- safekids-guard-for-github.zip
+          git mv safekids-guard-for-github.zip safekids-guard.zip
+          ls -la safekids-guard.zip
+          unzip -t safekids-guard.zip | tail -3
+          git add -A
+          git status --short
+          git commit -m "Restore ZIP as safekids-guard.zip"
+          git push
